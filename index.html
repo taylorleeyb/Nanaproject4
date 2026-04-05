@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나나의 에이전시 — 크리에이티브 디자인 에이전시</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #f5f2ec;
+    --white: #1a1816;
+    --cream: #ede9e1;
+    --red: #c8332a;
+    --gray-mid: #6b6860;
+    --gray-light: #c4c0b8;
+    --accent: #c8332a;
+    --bg-section: #edeae3;
+    --bg-card: #e8e4dc;
+    --border-col: rgba(26,24,22,0.10);
+    --font-display: 'DM Serif Display', 'Noto Serif KR', serif;
+    --font-sans: 'Noto Sans KR', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(26,24,22,0.25);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s cubic-bezier(.23,1,.32,1), width 0.3s, height 0.3s, border-color 0.3s;
+  }
+  body:hover .cursor-ring { border-color: rgba(200,51,42,0.6); }
+
+  /* TOP INFO BAR */
+  .info-bar {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--black);
+    border-bottom: 1px solid rgba(26,24,22,0.10);
+    padding: 0 32px;
+    height: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .info-bar-left {
+    display: flex; align-items: center; gap: 32px;
+  }
+  .info-bar span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--gray-mid);
+  }
+  .info-bar .live-dot {
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed;
+    top: 36px; left: 0; right: 0;
+    z-index: 99;
+    padding: 0 32px;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(26,24,22,0.08);
+    background: rgba(245,242,236,0.92);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links {
+    display: flex; align-items: center; gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--white);
+    padding: 8px 18px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--red); color: #f5f2ec; }
+
+  /* MARQUEE TICKER */
+  .ticker {
+    position: fixed;
+    top: 92px; left: 0; right: 0;
+    z-index: 98;
+    background: var(--red);
+    height: 28px;
+    overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .ticker-track {
+    display: flex;
+    animation: ticker-scroll 28s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white);
+    padding: 0 40px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .ticker-item::after {
+    content: '◆';
+    font-size: 7px;
+    opacity: 0.6;
+  }
+  @keyframes ticker-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding-top: 156px;
+    padding-bottom: 80px;
+    padding-left: 32px;
+    padding-right: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: end;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 79px,
+        rgba(26,24,22,0.04) 79px,
+        rgba(26,24,22,0.04) 80px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 79px,
+        rgba(26,24,22,0.04) 79px,
+        rgba(26,24,22,0.04) 80px
+      );
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--red);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 40px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--red);
+  }
+  .hero-right {
+    padding-left: 60px;
+    padding-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-self: end;
+  }
+  .hero-desc {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--gray-mid);
+    max-width: 380px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(26,24,22,0.10);
+  }
+  .stat-block {
+    background: var(--black);
+    padding: 20px;
+  }
+  .stat-num {
+    font-family: var(--font-mono);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--gray-mid);
+    line-height: 1.4;
+  }
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+    animation: scroll-drop 2s ease-in-out infinite;
+  }
+  @keyframes scroll-drop {
+    0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+  }
+  .scroll-text {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    margin-top: 4px;
+  }
+
+  /* FEATURED WORK SLIDER */
+  .work-section {
+    padding: 0 32px 80px;
+    border-top: 1px solid rgba(26,24,22,0.10);
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 32px 0 24px;
+    border-bottom: 1px solid rgba(26,24,22,0.10);
+    margin-bottom: 0;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+  .section-link {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid var(--red);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .section-link:hover { color: var(--red); }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1px;
+    background: rgba(26,24,22,0.10);
+    margin-top: 1px;
+  }
+  .work-card {
+    background: #e8e4dc;
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+  }
+  .work-card:first-child {
+    grid-row: 1 / 3;
+  }
+  .work-thumb {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(.23,1,.32,1), filter 0.4s;
+    filter: grayscale(20%);
+  }
+  .work-card:first-child .work-thumb {
+    aspect-ratio: 3/4;
+    height: 100%;
+  }
+  .work-card:hover .work-thumb {
+    transform: scale(1.04);
+    filter: grayscale(0%);
+  }
+  .work-info {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(26,24,22,0.10);
+  }
+  .work-title {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .work-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    border: 1px solid rgba(26,24,22,0.18);
+    padding: 3px 8px;
+  }
+  .work-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(200,51,42,0);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.4s;
+    pointer-events: none;
+  }
+  .work-card:hover .work-overlay {
+    background: rgba(200,51,42,0.08);
+  }
+  .view-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--red);
+    padding: 10px 20px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .work-card:hover .view-label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .img-placeholder {
+    width: 100%;
+    background: #d8d4cc;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .img-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent, transparent 20px,
+      rgba(26,24,22,0.03) 20px, rgba(26,24,22,0.03) 21px
+    );
+  }
+  .img-ph-text {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: rgba(26,24,22,0.25);
+    text-transform: uppercase;
+    z-index: 1;
+  }
+  .ph-1 { aspect-ratio: 3/4; background: linear-gradient(135deg, #d4d0c8 0%, #ccc8be 50%, #d4d0c8 100%); }
+  .ph-2 { aspect-ratio: 4/3; background: linear-gradient(135deg, #d4d0c8 0%, #c8cdd0 50%, #d4d0c8 100%); }
+  .ph-3 { aspect-ratio: 4/3; background: linear-gradient(135deg, #d4d0c8 0%, #d0c8cc 50%, #d4d0c8 100%); }
+  .ph-4 { aspect-ratio: 4/3; background: linear-gradient(135deg, #d4d0c8 0%, #ccd0c8 50%, #d4d0c8 100%); }
+  .ph-5 { aspect-ratio: 4/3; background: linear-gradient(135deg, #d4d0c8 0%, #d0cac8 50%, #d4d0c8 100%); }
+
+  /* SERVICES */
+  .services-section {
+    padding: 80px 32px;
+    border-top: 1px solid rgba(26,24,22,0.10);
+  }
+  .services-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .services-title em { font-style: italic; color: var(--red); }
+  .services-subtitle {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--gray-mid);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+  .services-list {
+    list-style: none;
+  }
+  .service-item {
+    border-top: 1px solid rgba(26,24,22,0.10);
+    display: grid;
+    grid-template-columns: 48px 1fr 1fr auto;
+    align-items: center;
+    gap: 32px;
+    padding: 28px 0;
+    cursor: none;
+    transition: background 0.2s;
+  }
+  .service-item:last-child { border-bottom: 1px solid rgba(26,24,22,0.10); }
+  .service-item:hover { background: rgba(26,24,22,0.03); }
+  .service-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gray-mid);
+    letter-spacing: 0.06em;
+  }
+  .service-name {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 400;
+    color: var(--white);
+    transition: color 0.2s;
+  }
+  .service-item:hover .service-name { color: var(--red); }
+  .service-subs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .service-arrow {
+    font-size: 20px;
+    color: var(--gray-mid);
+    transition: transform 0.3s, color 0.2s;
+  }
+  .service-item:hover .service-arrow {
+    transform: translate(4px, -4px);
+    color: var(--red);
+  }
+
+  /* AGENCY STATEMENT */
+  .statement-section {
+    padding: 80px 32px;
+    border-top: 1px solid rgba(26,24,22,0.10);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .statement-left {}
+  .statement-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+  }
+  .statement-text {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3.5vw, 44px);
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--white);
+  }
+  .statement-text em { font-style: italic; color: var(--gray-mid); }
+  .statement-right {
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .statement-body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--gray-mid);
+  }
+  .agency-meta {
+    display: flex; gap: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(26,24,22,0.10);
+  }
+  .meta-item {}
+  .meta-val {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .meta-key {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--gray-mid);
+    margin-top: 2px;
+  }
+
+  /* CLIENT LOGOS */
+  .clients-section {
+    padding: 60px 32px;
+    border-top: 1px solid rgba(26,24,22,0.10);
+    overflow: hidden;
+  }
+  .clients-header {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 32px;
+  }
+  .logo-track-wrap { overflow: hidden; }
+  .logo-track {
+    display: flex;
+    gap: 0;
+    animation: logo-scroll 30s linear infinite;
+    width: max-content;
+  }
+  .logo-track:hover { animation-play-state: paused; }
+  .logo-item {
+    flex: 0 0 auto;
+    width: 140px;
+    height: 56px;
+    border: 1px solid rgba(26,24,22,0.10);
+    border-left: none;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(26,24,22,0.35);
+    text-transform: uppercase;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .logo-item:hover { color: var(--white); border-color: rgba(26,24,22,0.3); }
+  @keyframes logo-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* RECOGNITION */
+  .recognition-section {
+    padding: 80px 32px;
+    border-top: 1px solid rgba(245,243,238,0.06);
+  }
+  .recognition-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(245,243,238,0.06);
+    margin-top: 32px;
+  }
+  .recognition-card {
+    background: var(--black);
+    padding: 28px 24px;
+    transition: background 0.2s;
+  }
+  .recognition-card:hover { background: #111; }
+  .rec-year {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  .rec-title {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .rec-body {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--gray-mid);
+    line-height: 1.7;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    padding: 100px 32px;
+    border-top: 1px solid rgba(245,243,238,0.06);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-left {}
+  .contact-heading {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 6vw, 82px);
+    font-weight: 400;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+  .contact-heading em { font-style: italic; color: var(--red); }
+  .contact-info { display: flex; flex-direction: column; gap: 16px; }
+  .contact-info-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(245,243,238,0.06);
+  }
+  .ci-key {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    min-width: 64px;
+    padding-top: 2px;
+  }
+  .ci-val {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--white);
+    font-weight: 300;
+  }
+  .contact-right {}
+  .form-group { margin-bottom: 0; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-bottom: 1px; }
+  .form-field { background: #111; }
+  .form-field label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    display: block;
+    padding: 14px 16px 4px;
+  }
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--white);
+    padding: 4px 16px 14px;
+    resize: none;
+    appearance: none;
+  }
+  .form-field textarea { height: 100px; }
+  .form-field select option { background: #111; }
+  .form-submit {
+    width: 100%;
+    background: var(--red);
+    border: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    padding: 18px;
+    cursor: none;
+    margin-top: 1px;
+    transition: background 0.2s;
+  }
+  .form-submit:hover { background: #a02720; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(245,243,238,0.08);
+    padding: 40px 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 40px;
+    align-items: start;
+  }
+  .footer-logo {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .footer-logo span { color: var(--red); }
+  .footer-est {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--gray-mid);
+  }
+  .footer-col-title {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 16px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(245,243,238,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    padding: 20px 32px;
+    border-top: 1px solid rgba(245,243,238,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--gray-mid);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--red); }
+
+  /* REVEAL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(.23,1,.32,1), transform 0.8s cubic-bezier(.23,1,.32,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- TOP INFO BAR -->
+<div class="info-bar">
+  <div class="info-bar-left">
+    <span><span class="live-dot"></span>서울특별시 강남구</span>
+    <span id="live-date">--.--.----</span>
+    <span id="live-time">--:--</span>
+  </div>
+  <span>나나의 에이전시® — 크리에이티브 디자인</span>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">나나<span>®</span></a>
+  <ul class="nav-links">
+    <li><a href="#work">작업물</a></li>
+    <li><a href="#services">서비스</a></li>
+    <li><a href="#about">에이전시</a></li>
+    <li><a href="#recognition">수상</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">연락하기</a>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker">
+    <span class="ticker-item">브랜딩</span>
+    <span class="ticker-item">웹 디자인</span>
+    <span class="ticker-item">패키지 디자인</span>
+    <span class="ticker-item">UI/UX</span>
+    <span class="ticker-item">영상 제작</span>
+    <span class="ticker-item">그래픽 디자인</span>
+    <span class="ticker-item">모션 그래픽</span>
+    <span class="ticker-item">브랜드 아이덴티티</span>
+    <span class="ticker-item">브랜딩</span>
+    <span class="ticker-item">웹 디자인</span>
+    <span class="ticker-item">패키지 디자인</span>
+    <span class="ticker-item">UI/UX</span>
+    <span class="ticker-item">영상 제작</span>
+    <span class="ticker-item">그래픽 디자인</span>
+    <span class="ticker-item">모션 그래픽</span>
+    <span class="ticker-item">브랜드 아이덴티티</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">수상 경력의 크리에이티브 에이전시</p>
+    <h1 class="hero-title">
+      창의적<br>
+      디자인으로<br>
+      <em>브랜드를</em><br>
+      만듭니다.
+    </h1>
+  </div>
+  <div class="hero-right">
+    <p class="hero-desc">
+      나나의 에이전시는 2026년 서울에 설립된 크리에이티브 디자인 스튜디오입니다. 브랜딩, 웹 디자인, 패키지 디자인, 영상 스토리텔링을 통해 잊을 수 없는 브랜드를 만들어냅니다.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-block">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">성공적인 프로젝트 완료</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">9.8</div>
+        <div class="stat-label">고객 NPS 평균 점수</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">2026</div>
+        <div class="stat-label">서울 설립</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">스크롤</span>
+  </div>
+</section>
+
+<!-- FEATURED WORK -->
+<section class="work-section" id="work">
+  <div class="section-header">
+    <span class="section-label">주요 작업물 — 01/05</span>
+    <a href="#" class="section-link">전체 보기 →</a>
+  </div>
+  <div class="work-grid">
+    <!-- Card 1: Large -->
+    <div class="work-card">
+      <div class="img-placeholder ph-1" style="height: 100%; min-height: 480px;">
+        <span class="img-ph-text">브랜딩 프로젝트</span>
+      </div>
+      <div class="work-overlay"><span class="view-label">프로젝트 보기</span></div>
+      <div class="work-info">
+        <div class="work-title">루나 코스메틱 — 브랜드 아이덴티티 & 패키지 디자인</div>
+        <div class="work-tags">
+          <span class="tag">브랜딩</span>
+          <span class="tag">패키지</span>
+          <span class="tag">럭셔리</span>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="work-card">
+      <div class="img-placeholder ph-2">
+        <span class="img-ph-text">웹 디자인</span>
+      </div>
+      <div class="work-overlay"><span class="view-label">프로젝트 보기</span></div>
+      <div class="work-info">
+        <div class="work-title">강남 부동산 웹사이트 디자인</div>
+        <div class="work-tags">
+          <span class="tag">웹 디자인</span>
+          <span class="tag">UI/UX</span>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="work-card">
+      <div class="img-placeholder ph-3">
+        <span class="img-ph-text">영상 제작</span>
+      </div>
+      <div class="work-overlay"><span class="view-label">프로젝트 보기</span></div>
+      <div class="work-info">
+        <div class="work-title">서울 F&B 브랜드 캠페인 영상</div>
+        <div class="work-tags">
+          <span class="tag">영상</span>
+          <span class="tag">F&B</span>
+        </div>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="work-card">
+      <div class="img-placeholder ph-4">
+        <span class="img-ph-text">패키지 디자인</span>
+      </div>
+      <div class="work-overlay"><span class="view-label">프로젝트 보기</span></div>
+      <div class="work-info">
+        <div class="work-title">K-푸드 패키지 리뉴얼</div>
+        <div class="work-tags">
+          <span class="tag">패키지</span>
+          <span class="tag">식음료</span>
+        </div>
+      </div>
+    </div>
+    <!-- Card 5 -->
+    <div class="work-card">
+      <div class="img-placeholder ph-5">
+        <span class="img-ph-text">그래픽 디자인</span>
+      </div>
+      <div class="work-overlay"><span class="view-label">프로젝트 보기</span></div>
+      <div class="work-info">
+        <div class="work-title">패션 브랜드 시각 아이덴티티</div>
+        <div class="work-tags">
+          <span class="tag">브랜딩</span>
+          <span class="tag">패션</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENCY STATEMENT -->
+<section class="statement-section" id="about">
+  <div class="statement-left reveal">
+    <p class="statement-eyebrow">에이전시 소개</p>
+    <h2 class="statement-text">
+      우리는 브랜드에 <em>영혼을</em> 불어넣는 크리에이티브 파트너입니다.
+    </h2>
+  </div>
+  <div class="statement-right reveal">
+    <p class="statement-body">
+      나나의 에이전시는 2026년 서울에서 시작되었습니다. 브랜딩, 웹 디자인, 패키지 디자인, 그리고 영상 제작을 통해 고객의 비즈니스가 세상에 올바른 목소리로 말할 수 있도록 돕습니다. 우리는 단순히 시각적으로 아름다운 결과물을 만드는 것을 넘어, 비즈니스의 성과를 이끌어내는 전략적 디자인을 추구합니다.
+    </p>
+    <p class="statement-body">
+      IT, 뷰티, 부동산, 식음료, 패션 등 다양한 산업군에서의 경험을 바탕으로, 각 프로젝트에 맞는 최적의 크리에이티브 솔루션을 제공합니다.
+    </p>
+    <div class="agency-meta">
+      <div class="meta-item">
+        <div class="meta-val">서울</div>
+        <div class="meta-key">본사 위치</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-val">2026</div>
+        <div class="meta-key">설립 연도</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-val">전 산업</div>
+        <div class="meta-key">전문 분야</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <h2 class="services-title">크리에이티브 <em>서비스</em></h2>
+  <p class="services-subtitle">나나의 에이전시 — 주요 서비스</p>
+  <ul class="services-list">
+    <li class="service-item reveal">
+      <span class="service-num">01</span>
+      <span class="service-name">브랜딩</span>
+      <div class="service-subs">
+        <span class="tag">로고 디자인</span>
+        <span class="tag">브랜드 아이덴티티</span>
+        <span class="tag">브랜드 가이드</span>
+        <span class="tag">리브랜딩</span>
+      </div>
+      <span class="service-arrow">↗</span>
+    </li>
+    <li class="service-item reveal">
+      <span class="service-num">02</span>
+      <span class="service-name">웹 디자인</span>
+      <div class="service-subs">
+        <span class="tag">랜딩 페이지</span>
+        <span class="tag">기업 웹사이트</span>
+        <span class="tag">이커머스</span>
+        <span class="tag">UI/UX</span>
+      </div>
+      <span class="service-arrow">↗</span>
+    </li>
+    <li class="service-item reveal">
+      <span class="service-num">03</span>
+      <span class="service-name">패키지 디자인</span>
+      <div class="service-subs">
+        <span class="tag">소비재</span>
+        <span class="tag">식음료</span>
+        <span class="tag">뷰티</span>
+        <span class="tag">럭셔리</span>
+      </div>
+      <span class="service-arrow">↗</span>
+    </li>
+    <li class="service-item reveal">
+      <span class="service-num">04</span>
+      <span class="service-name">영상 제작</span>
+      <div class="service-subs">
+        <span class="tag">브랜드 필름</span>
+        <span class="tag">광고 영상</span>
+        <span class="tag">모션 그래픽</span>
+        <span class="tag">소셜 콘텐츠</span>
+      </div>
+      <span class="service-arrow">↗</span>
+    </li>
+    <li class="service-item reveal">
+      <span class="service-num">05</span>
+      <span class="service-name">그래픽 디자인</span>
+      <div class="service-subs">
+        <span class="tag">인쇄물</span>
+        <span class="tag">SNS 디자인</span>
+        <span class="tag">피치덱</span>
+        <span class="tag">이벤트 디자인</span>
+      </div>
+      <span class="service-arrow">↗</span>
+    </li>
+  </ul>
+</section>
+
+<!-- CLIENT LOGOS -->
+<section class="clients-section">
+  <p class="clients-header">주요 클라이언트 & 파트너</p>
+  <div class="logo-track-wrap">
+    <div class="logo-track" id="logo-track">
+      <div class="logo-item">삼성전자</div>
+      <div class="logo-item">카카오</div>
+      <div class="logo-item">네이버</div>
+      <div class="logo-item">LG생활건강</div>
+      <div class="logo-item">아모레퍼시픽</div>
+      <div class="logo-item">현대카드</div>
+      <div class="logo-item">쿠팡</div>
+      <div class="logo-item">배달의민족</div>
+      <div class="logo-item">당근마켓</div>
+      <div class="logo-item">토스</div>
+      <div class="logo-item">무신사</div>
+      <div class="logo-item">젝시믹스</div>
+      <!-- duplicate for infinite -->
+      <div class="logo-item">삼성전자</div>
+      <div class="logo-item">카카오</div>
+      <div class="logo-item">네이버</div>
+      <div class="logo-item">LG생활건강</div>
+      <div class="logo-item">아모레퍼시픽</div>
+      <div class="logo-item">현대카드</div>
+      <div class="logo-item">쿠팡</div>
+      <div class="logo-item">배달의민족</div>
+      <div class="logo-item">당근마켓</div>
+      <div class="logo-item">토스</div>
+      <div class="logo-item">무신사</div>
+      <div class="logo-item">젝시믹스</div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section class="recognition-section" id="recognition">
+  <div class="section-header" style="padding-top: 0;">
+    <span class="section-label">수상 및 인증</span>
+    <span class="section-label">2026 —</span>
+  </div>
+  <div class="recognition-grid">
+    <div class="recognition-card reveal">
+      <div class="rec-year">2026 · 최우수상</div>
+      <div class="rec-title">한국 디자인 어워드 최우수 에이전시</div>
+      <div class="rec-body">브랜딩 및 디지털 디자인 분야에서 탁월한 창의성과 전략적 사고로 인정받음</div>
+    </div>
+    <div class="recognition-card reveal">
+      <div class="rec-year">2026 · 어워드</div>
+      <div class="rec-title">Asia Pacific Design 금상 수상</div>
+      <div class="rec-body">패키지 디자인 카테고리에서 혁신적인 접근 방식으로 금상 수상</div>
+    </div>
+    <div class="recognition-card reveal">
+      <div class="rec-year">2026 · 인증</div>
+      <div class="rec-title">여성 창업 기업 공식 인증</div>
+      <div class="rec-body">중소벤처기업부 선정 여성 창업 우수 기업으로 공식 인증 획득</div>
+    </div>
+    <div class="recognition-card reveal">
+      <div class="rec-year">2026 · 어워드</div>
+      <div class="rec-title">Awwwards Honorable Mention ×3</div>
+      <div class="rec-body">웹 디자인 혁신성과 사용자 경험 우수성으로 국제 어워드 선정</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-left reveal">
+    <h2 class="contact-heading">
+      프로젝트를<br>
+      <em>시작하세요.</em>
+    </h2>
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <span class="ci-key">이메일</span>
+        <span class="ci-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="375f525b5b5877595659561a56505259544e195c45">[email&#160;protected]</a></span>
+      </div>
+      <div class="contact-info-item">
+        <span class="ci-key">전화</span>
+        <span class="ci-val">02-1234-5678</span>
+      </div>
+      <div class="contact-info-item">
+        <span class="ci-key">주소</span>
+        <span class="ci-val">서울특별시 강남구 테헤란로 123, 15층</span>
+      </div>
+      <div class="contact-info-item">
+        <span class="ci-key">운영시간</span>
+        <span class="ci-val">월–금 09:00 – 18:00 KST</span>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right reveal">
+    <div class="form-group">
+      <div class="form-row">
+        <div class="form-field">
+          <label>이름</label>
+          <input type="text" placeholder="홍길동">
+        </div>
+        <div class="form-field">
+          <label>이메일</label>
+          <input type="email" placeholder="hello@company.kr">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>회사명</label>
+          <input type="text" placeholder="회사 이름">
+        </div>
+        <div class="form-field">
+          <label>관심 서비스</label>
+          <select>
+            <option>브랜딩</option>
+            <option>웹 디자인</option>
+            <option>패키지 디자인</option>
+            <option>영상 제작</option>
+            <option>그래픽 디자인</option>
+            <option>기타</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-bottom: 1px;">
+        <div class="form-field">
+          <label>예산 범위</label>
+          <select>
+            <option>500만원 이하</option>
+            <option>500만 – 1,000만원</option>
+            <option>1,000만 – 3,000만원</option>
+            <option>3,000만 – 5,000만원</option>
+            <option>5,000만원 이상</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-bottom: 1px;">
+        <div class="form-field">
+          <label>프로젝트 내용</label>
+          <textarea placeholder="프로젝트에 대해 간략히 설명해 주세요."></textarea>
+        </div>
+      </div>
+      <button class="form-submit">문의 보내기 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">나나<span>®</span></div>
+    <div class="footer-est">설립 2026 · 서울</div>
+  </div>
+  <div>
+    <div class="footer-col-title">회사</div>
+    <ul class="footer-links">
+      <li><a href="#">작업물</a></li>
+      <li><a href="#">에이전시</a></li>
+      <li><a href="#">서비스</a></li>
+      <li><a href="#">수상</a></li>
+      <li><a href="#">연락하기</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">서비스</div>
+    <ul class="footer-links">
+      <li><a href="#">브랜딩</a></li>
+      <li><a href="#">웹 디자인</a></li>
+      <li><a href="#">패키지 디자인</a></li>
+      <li><a href="#">영상 제작</a></li>
+      <li><a href="#">그래픽 디자인</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">SNS</div>
+    <ul class="footer-links">
+      <li><a href="#">인스타그램</a></li>
+      <li><a href="#">비핸스</a></li>
+      <li><a href="#">링크드인</a></li>
+      <li><a href="#">유튜브</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy">© 2026 나나의 에이전시. All rights reserved.</span>
+  <span class="footer-copy">서울특별시 강남구 크리에이티브 에이전시</span>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Live date/time (Korean)
+  function updateTime() {
+    const now = new Date();
+    const days = ['일','월','화','수','목','금','토'];
+    const d = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')} (${days[now.getDay()]})`;
+    const h = String(now.getHours()).padStart(2,'0');
+    const m = String(now.getMinutes()).padStart(2,'0');
+    const s = String(now.getSeconds()).padStart(2,'0');
+    document.getElementById('live-date').textContent = d;
+    document.getElementById('live-time').textContent = `${h}:${m}:${s} KST`;
+  }
+  updateTime();
+  setInterval(updateTime, 1000);
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Cursor scale on interactive elements
+  document.querySelectorAll('a, button, .work-card, .service-item').forEach(el => {
+    el.addEventListener('mouseenter', () =>
